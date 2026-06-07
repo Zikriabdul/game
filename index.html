@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyberbullying Rescue</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="logo">🛡️ Cyberbullying Rescue</div>
+    <nav>
+      <a onclick="openTab('home')">Beranda</a>
+      <a onclick="openTab('maze')">🧩 Game Labirin</a>
+      <a onclick="openTab('escape')">🎮 Escape The Bully</a>
+    </nav>
+    <div class="right-info">
+      <img src="1753792907789.png" alt="Logo">
+      <span>Dibuat oleh <b>Abdullah Zikri</b></span>
+    </div>
+  </header>
+
+  <section id="home" class="page active">
+    <div class="home-container">
+      <div class="avatar a1">👦📚</div>
+      <div class="avatar a2">👧💻</div>
+      <div class="avatar a3">🧑‍🏫</div>
+      <div class="avatar a4">📱✨</div>
+      <div class="home-card">
+        <h1>Cyberbullying Rescue</h1>
+        <div class="home-actions">
+          <button class="primary-btn" onclick="openTab('maze')">🧩 Mainkan Labirin</button>
+          <button class="secondary-btn" onclick="openTab('escape')">🎮 Escape The Bully</button>
+        </div>
+        <p class="desc">
+          Game edukasi interaktif ini dirancang untuk melibatkan pemain secara aktif dalam memahami cyberbullying melalui tantangan, studi kasus, dan pengambilan keputusan yang mendidik.
+        </p>
+        <div class="goal-box">
+          <h3>🎯 Tujuan Pembelajaran</h3>
+          <p>Maraknya siswa yang menjadi korban cyberbullying mendorong perlunya upaya pencegahan sejak dini. Game ini membantu mengantisipasi dan mencegah tindakan cyberbullying melalui pendekatan interaktif.</p>
+          <div class="goal-grid">
+            <div>💡 Critical Thinking</div>
+            <div>🤝 Collaboration</div>
+            <div>🧠 Problem Solving</div>
+            <div>📱 Digital Literacy</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="maze" class="page">
+    <div class="maze-controls" style="display:flex;justify-content:flex-end;padding:10px 40px 0 40px;">
+      <button class="exitBtn small" onclick="exitGame()">🚪 Keluar</button>
+    </div>
+    <div class="hud">
+      <div>⭐ <span id="score">0</span></div>
+      <div>❤️ <span id="lives">3</span></div>
+      <div>📚 <span id="progress">0/6</span></div>
+    </div>
+
+    <div class="main-layout">
+      <div id="gameContainer">
+        <canvas id="gameCanvas" width="700" height="500"></canvas>
+      </div>
+      <div class="sidePanel">
+        <h2>🎮 Cara Bermain</h2>
+        <p>🕹️ Geser analog untuk bergerak.</p>
+        <p>❓ Datangi tanda tanya.</p>
+        <p>⭐ Jawaban benar = +10 poin.</p>
+        <p>❤️ Jawaban salah = nyawa berkurang.</p>
+        <hr>
+        <h2>🕹️ Analog</h2>
+        <div id="joyBase">
+          <div id="joyStick"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="questionModal" class="modal-overlay">
+      <div class="modal-box">
+        <button class="close-btn" onclick="closeQuestion()">✕</button>
+        <div id="questionText" class="question-text"></div>
+        <div id="answersContainer" class="answers-container"></div>
+      </div>
+    </div>
+
+    <!-- IN-GAME CENTER WIN OVERLAY -->
+    <div id="inGameWin" class="in-game-win">
+      <div class="in-game-win-box">
+        <div class="in-win-emoji">✨🏆✨</div>
+        <h2>PERMAINAN SELESAI</h2>
+        <p class="in-win-text">Kamu menyelesaikan labirin! Poin yang diraih:</p>
+        <div class="in-win-score">⭐ <span id="inWinScore">0</span></div>
+        <div class="in-win-actions">
+          <button class="restartBtn" onclick="restartGame()">🔄 Main Lagi</button>
+          <button class="exitBtn" onclick="exitGame()">🚪 Keluar</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="gameOverModal" class="modal-overlay">
+      <div class="modal-box game-over-box">
+        <div class="gameover-title">💀 GAME OVER</div>
+        <p>Nyawa kamu habis karena terlalu banyak mengambil keputusan yang salah.</p>
+        <br>
+        <button class="restartBtn" onclick="restartGame()">Main Lagi</button>
+      </div>
+    </div>
+
+    <div id="winModal" class="modal-overlay">
+      <div class="modal-box win-box">
+        <div class="win-emoji">🏆</div>
+        <div class="win-title">PERMAINAN SELESAI</div>
+        <p class="victory-text">Selamat! Kamu berhasil menyelesaikan semua pertanyaan dan menyentuh garis finish.</p>
+        <div class="result-cards">
+          <div class="result-card">
+            <span>⭐</span>
+            <strong id="finalScore">0</strong>
+            <p>Poin</p>
+          </div>
+          <div class="result-card">
+            <span>🏅</span>
+            <strong id="finalRank">A</strong>
+            <p>Peringkat</p>
+          </div>
+        </div>
+        <div class="win-modal-buttons">
+          <button class="restartBtn" onclick="restartGame()">🔄 Main Lagi</button>
+          <button class="exitBtn" onclick="exitGame()">🚪 Keluar Game</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="feedbackText" class="feedback-message"></div>
+    <div id="redFlash" class="red-flash"></div>
+  </section>
+
+  <section id="escape" class="page">
+    <div class="maze-controls" style="display:flex;justify-content:flex-end;padding:10px 40px 0 40px;">
+      <button class="exitBtn small" onclick="exitEscapeGame()">🚪 Keluar</button>
+    </div>
+    <div class="hud">
+      <div>⭐ <span id="escapeScore">0</span></div>
+      <div>❤️ <span id="escapeLives">5</span></div>
+      <div>⏳ <span id="escapeTime">120</span>s</div>
+      <div>✨ <span id="escapeLevel">1</span></div>
+      <div>📚 <span id="escapeProgress">0/10</span></div>
+    </div>
+
+    <div class="main-layout">
+      <div id="escapeGameContainer">
+        <canvas id="escapeCanvas" width="700" height="600"></canvas>
+        <div id="escapeHint" class="escape-hint">Kumpulkan item edukasi, jawab soal, dan hindari monster Cyberbully!</div>
+      </div>
+      <div class="sidePanel">
+        <h2>🎮 Cara Bermain</h2>
+        <p>WASD / Arrow Keys untuk bergerak.</p>
+        <p>🕹️ Gunakan joystick jika bermain di perangkat mobile.</p>
+        <p>📘 Ambil item edukasi untuk membuka pertanyaan penting.</p>
+        <p>⚠️ Jawaban salah mengurangi nyawa atau mempercepat musuh.</p>
+        <p>🏁 Kumpulkan semua item lalu menuju portal keluar.</p>
+        <hr>
+        <h2>🕹️ Analog</h2>
+        <div id="escapeJoyBase">
+          <div id="escapeJoyStick"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="escapeQuestionModal" class="modal-overlay">
+      <div class="modal-box">
+        <button class="close-btn" onclick="closeEscapeQuestion()">✕</button>
+        <div id="escapeQuestionText" class="question-text"></div>
+        <div id="escapeAnswersContainer" class="answers-container"></div>
+      </div>
+    </div>
+
+    <div id="escapeGameOverModal" class="modal-overlay">
+      <div class="modal-box game-over-box">
+        <div class="gameover-title">💀 GAME OVER</div>
+        <p>Monster Cyberbully menangkapmu. Coba lagi untuk menyelesaikan misi edukasi.</p>
+        <div class="win-modal-buttons">
+          <button class="restartBtn" onclick="restartEscapeGame()">🔄 Main Lagi</button>
+          <button class="exitBtn" onclick="exitEscapeGame()">🚪 Keluar Game</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="escapeVictoryModal" class="modal-overlay">
+      <div class="modal-box win-box">
+        <div class="win-emoji">🏆</div>
+        <div class="win-title">MISSION COMPLETED</div>
+        <p class="victory-text">GAME TELAH DISELESAIKAN</p>
+        <div class="victory-summary">
+          <div class="result-card"><span>⭐</span><strong id="escapeFinalScore">0</strong><p>Skor Akhir</p></div>
+          <div class="result-card"><span>❤️</span><strong id="escapeFinalLives">0</strong><p>Nyawa Tersisa</p></div>
+          <div class="result-card"><span>⏳</span><strong id="escapeFinalTime">0</strong><p>Waktu</p></div>
+          <div class="result-card"><span>🏅</span><strong id="escapeFinalRank">S</strong><p>Ranking</p></div>
+        </div>
+        <div class="win-modal-buttons">
+          <button class="restartBtn" onclick="restartEscapeGame()">🔄 Main Lagi</button>
+          <button class="exitBtn" onclick="exitEscapeGame()">🚪 Keluar Game</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="escapeFeedbackText" class="feedback-message"></div>
+    <div id="escapeRedFlash" class="red-flash"></div>
+  </section>
+
+  <script>
+    function openTab(tab) {
+      document.querySelectorAll('.page').forEach((page) => page.classList.remove('active'));
+      document.getElementById(tab).classList.add('active');
+      if (window.handlePageChange) window.handlePageChange(tab);
+    }
+  </script>
+
+  <script src="script.js"></script>
+  <audio id="successSound" src="success.mp3"></audio>
+<audio id="wrongSound" src="wrong.mp3"></audio>
+  <audio id="gameStartSound" preload="auto">
+    <source src="game-start.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="bgmSound" preload="auto" loop>
+    <source src="bgm.mp3" type="audio/mpeg">
+  </audio>
+  </audio>
+  <audio id="monsterWarningSound" preload="auto">
+    <source src="monster-warning.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="hitSound" preload="auto">
+    <source src="hit.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="levelUpSound" preload="auto">
+    <source src="levelup.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="collectSound" preload="auto">
+    <source src="collect.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="portalOpenSound" preload="auto">
+    <source src="portal-open.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="victorySound" preload="auto">
+    <source src="victory.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="gameOverSound" preload="auto">
+    <source src="gameover.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="buttonClickSound" preload="auto">
+    <source src="button-click.mp3" type="audio/mpeg">
+  </audio>
+</body>
+</html>
